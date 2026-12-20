@@ -1,0 +1,8 @@
+<aside class="craft-callout">
+  {{- with .Get "title" }}
+  <div class="craft-callout-title">{{ . }}</div>
+  {{- end }}
+  <div class="craft-callout-body">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</aside>
