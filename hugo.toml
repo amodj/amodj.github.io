@@ -36,9 +36,15 @@ buildExpired = false
   showtoc = true
   tocopen = false
 
+  [params.assets]
+    favicon = "favicon.svg"
+    theme_color = "#0f1115"
+    msapplication_TileColor = "#0f1115"
+
   [params.homeInfoParams]
+    Eyebrow = "systems · AI coding"
     Title = "Amod Jaltade"
-    Content = "Notes on systems, developer tools, and local-first AI coding workflows."
+    Content = "Notes on systems, and AI coding workflows."
 
   [[params.socialIcons]]
     name = "github"

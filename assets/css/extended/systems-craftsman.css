@@ -1,0 +1,905 @@
+/* ==========================================================================
+   Systems Craftsman — PaperMod Extended Stylesheet
+   ========================================================================== */
+
+:root {
+    --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --main-width: 740px;
+    --nav-width: 980px;
+    --radius: 6px;
+
+    /* Warm stone-paper light palette */
+    --theme: #fafaf8;
+    --entry: #ffffff;
+    --primary: #16181d;
+    --secondary: #5c6370;
+    --tertiary: #d4d7dd;
+    --content: #242830;
+    --code-bg: #f1f0ec;
+    --code-block-bg: #13161c;
+    --border: #e5e4de;
+
+    /* Signature craftsman teal-emerald accent */
+    --accent: #0f766e;
+    --accent-hover: #0d9488;
+    --accent-soft: rgba(15, 118, 110, 0.08);
+    --accent-border: rgba(15, 118, 110, 0.28);
+    --accent-underline: rgba(15, 118, 110, 0.42);
+    --grid-dot: rgba(22, 24, 29, 0.11);
+    --header-glass: rgba(250, 250, 248, 0.84);
+    --terminal-chrome: #1a1e26;
+    --terminal-border: #272c37;
+    --terminal-fg: #e2e6ee;
+    --terminal-muted: #7b8496;
+}
+
+:root[data-theme="dark"] {
+    /* Deep obsidian-slate dark palette */
+    --theme: #0f1115;
+    --entry: #151820;
+    --primary: #eceef2;
+    --secondary: #929aa8;
+    --tertiary: #323846;
+    --content: #cfd4de;
+    --code-bg: #1b1f29;
+    --code-block-bg: #12151b;
+    --border: #232834;
+
+    /* Crisp luminous teal accent for dark mode */
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: rgba(45, 212, 191, 0.1);
+    --accent-border: rgba(45, 212, 191, 0.3);
+    --accent-underline: rgba(45, 212, 191, 0.45);
+    --grid-dot: rgba(236, 238, 242, 0.08);
+    --header-glass: rgba(15, 17, 21, 0.84);
+    --terminal-chrome: #181c24;
+    --terminal-border: #262c38;
+    --terminal-fg: #e2e6ee;
+    --terminal-muted: #7b8496;
+}
+
+/* Unified surface across list & single pages */
+.list,
+[data-theme="dark"] .list {
+    background: var(--theme);
+}
+
+/* Base typography */
+body {
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.7;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--accent-soft);
+    color: var(--primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.03em;
+    font-weight: 600;
+}
+
+code, pre, kbd, samp {
+    font-family: var(--font-mono);
+}
+
+/* Reading progress bar (active on single posts) */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 200;
+    background: transparent;
+    pointer-events: none;
+}
+
+.reading-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 60ms linear;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-nav {
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    align-items: center;
+    min-height: var(--header-height);
+    line-height: 1;
+}
+
+.logo a {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    column-gap: 0;
+    transition: color 0.15s ease;
+}
+
+.logo a:hover {
+    color: var(--accent);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+}
+
+.header-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--border);
+    flex-shrink: 0;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    line-height: 1;
+    color: var(--secondary);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+}
+
+.menu {
+    align-items: center;
+    column-gap: 1.35rem;
+}
+
+.menu a {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1;
+    padding: 0.4rem 0;
+    color: var(--secondary);
+    letter-spacing: 0.01em;
+    transition: color 0.15s ease;
+}
+
+.menu a:hover {
+    color: var(--primary);
+}
+
+.menu .active {
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 4px;
+}
+
+/* ==========================================================================
+   Homepage Hero
+   ========================================================================== */
+
+.craft-hero {
+    position: relative;
+    margin: 1.25rem 0 2rem;
+    padding: 1.65rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--entry);
+    overflow: hidden;
+    min-height: auto;
+}
+
+/* Subtle architectural dot grid fading across the top-right */
+.craft-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse 80% 85% at 88% 15%, #000 15%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 85% at 88% 15%, #000 15%, transparent 78%);
+    pointer-events: none;
+}
+
+.craft-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.craft-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.85rem;
+}
+
+.craft-eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.craft-hero .entry-header h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+}
+
+.craft-hero .entry-content {
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--secondary);
+    max-width: 58ch;
+    margin: 0 0 1.25rem;
+}
+
+.craft-hero .entry-content p {
+    margin: 0;
+}
+
+.craft-hero .entry-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.craft-hero .social-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.craft-hero .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.42rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--theme);
+    color: var(--secondary);
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.craft-hero .social-icons a:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+}
+
+.craft-hero .social-icons a svg {
+    width: 17px;
+    height: 17px;
+}
+
+.craft-rss-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--secondary);
+    padding: 0.36rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--theme);
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.craft-rss-pill:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+}
+
+/* Section micro-headers */
+.craft-section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin: 1.75rem 0 1rem;
+}
+
+.craft-section-label::before {
+    content: "//";
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.craft-section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ==========================================================================
+   Post List Entries (Editorial Craftsman Cards)
+   ========================================================================== */
+
+.post-entry {
+    position: relative;
+    margin-bottom: 1rem;
+    padding: 1.35rem 1.5rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+    transform: translateY(-1px);
+    border-color: var(--border);
+    border-left-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
+}
+
+[data-theme="dark"] .post-entry:hover,
+[data-theme="dark"] .post-entry:focus-within {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.entry-header h2 {
+    font-size: 21px;
+    line-height: 1.32;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 0.15s ease;
+}
+
+.post-entry:hover .entry-header h2 {
+    color: var(--accent);
+}
+
+.entry-content {
+    margin: 0.55rem 0 0.85rem;
+    color: var(--secondary);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-line-clamp: 3;
+}
+
+.entry-footer {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary);
+    letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   Single Post Layout & Typography
+   ========================================================================== */
+
+.page-header,
+.post-header {
+    margin: 1.5rem auto 1.75rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumbs {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--secondary);
+    margin-bottom: 0.85rem;
+}
+
+.breadcrumbs a {
+    font-size: 12.5px;
+    color: var(--secondary);
+    transition: color 0.15s ease;
+}
+
+.breadcrumbs a:hover {
+    color: var(--accent);
+}
+
+.post-title {
+    font-size: 36px;
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.post-description {
+    margin-top: 0.85rem;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--secondary);
+}
+
+.post-meta {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary);
+}
+
+/* Table of Contents */
+details.toc {
+    margin-bottom: 2rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-border);
+    border-radius: 8px;
+}
+
+[data-theme="dark"] details.toc {
+    background: var(--entry);
+}
+
+details.toc summary {
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+details.toc summary:hover {
+    color: var(--primary);
+}
+
+details.toc .inner {
+    margin: 0 1.4rem;
+    padding: 0.25rem 0 0.85rem;
+    font-size: 14.5px;
+}
+
+details.toc ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+details.toc li {
+    margin: 0.3rem 0;
+}
+
+details.toc li ul {
+    margin-inline-start: 1rem;
+    padding-inline-start: 0.75rem;
+    border-left: 1px solid var(--border);
+}
+
+details.toc a {
+    color: var(--secondary);
+    transition: color 0.15s ease;
+}
+
+details.toc a:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Article Prose */
+.md-content h2 {
+    margin: 2.4rem 0 0.9rem;
+    font-size: 25px;
+    line-height: 1.28;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.md-content h3 {
+    margin: 1.9rem 0 0.7rem;
+    font-size: 20px;
+    line-height: 1.32;
+}
+
+.md-content h4 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 16.5px;
+}
+
+.md-content a:not(.anchor) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-underline);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.24rem;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.md-content a:not(.anchor):hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+}
+
+.md-content strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.md-content hr {
+    margin: 2.25rem 0;
+    height: 1px;
+    background: var(--border);
+    border: 0;
+}
+
+.md-content ul li::marker,
+.md-content ol li::marker {
+    color: var(--accent);
+}
+
+.md-content li {
+    margin-top: 0.45rem;
+}
+
+.md-content blockquote {
+    margin: 1.5rem 0;
+    padding: 0.85rem 1.2rem;
+    border-inline-start: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--content);
+}
+
+.md-content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Inline code */
+.post-content :not(pre) > code,
+.md-content :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.14rem 0.4rem;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   Terminal-Framed Code & CLI Output Blocks
+   ========================================================================== */
+
+.md-content .highlight:not(table) {
+    position: relative;
+    margin: 1.4rem 0 1.6rem;
+    padding-top: 34px;
+    background: var(--code-block-bg) !important;
+    border: 1px solid var(--terminal-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .md-content .highlight:not(table) {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+/* Top terminal header strip with 3 subtle dots */
+.md-content .highlight:not(table)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 34px;
+    background-color: var(--terminal-chrome);
+    border-bottom: 1px solid var(--terminal-border);
+    background-image:
+        radial-gradient(circle at 18px 17px, rgba(255, 255, 255, 0.18) 3.2px, transparent 3.6px),
+        radial-gradient(circle at 31px 17px, rgba(255, 255, 255, 0.14) 3.2px, transparent 3.6px),
+        radial-gradient(circle at 44px 17px, rgba(255, 255, 255, 0.11) 3.2px, transparent 3.6px);
+    pointer-events: none;
+}
+
+/* Optional language / terminal badge populated from data-lang */
+.md-content .highlight[data-lang]::after {
+    content: attr(data-lang);
+    position: absolute;
+    top: 0;
+    left: 58px;
+    height: 34px;
+    line-height: 34px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    color: var(--terminal-muted);
+    pointer-events: none;
+}
+
+.md-content pre code {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.62;
+    padding: 1rem 1.2rem;
+    color: var(--terminal-fg);
+    background: var(--code-block-bg) !important;
+    border: 0;
+    border-radius: 0;
+    word-break: normal;
+    white-space: pre;
+    overflow-x: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Copy button nested cleanly inside the 34px terminal header */
+.copy-code {
+    display: block;
+    opacity: 0.65;
+    top: 5px;
+    right: 8px;
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 20px;
+    color: var(--terminal-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+div.highlight:hover .copy-code,
+pre:hover .copy-code,
+.copy-code:focus-visible {
+    display: block;
+    opacity: 1;
+    color: var(--terminal-fg);
+    border-color: var(--terminal-border);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.copy-code:hover {
+    color: var(--accent) !important;
+    border-color: var(--accent-border) !important;
+}
+
+/* Tables */
+.md-content table {
+    font-size: 15px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.md-content table th {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--secondary);
+    background: var(--code-bg);
+}
+
+/* ==========================================================================
+   Reusable Shortcodes: Callout & Metrics
+   ========================================================================== */
+
+.craft-callout {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+}
+
+.craft-callout-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+}
+
+.craft-callout-body p:last-child {
+    margin-bottom: 0;
+}
+
+.craft-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.craft-metric {
+    padding: 0.9rem 1rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.craft-metric-value {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.craft-metric-label {
+    margin-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+/* ==========================================================================
+   Tags, Pagination & Footer
+   ========================================================================== */
+
+.post-tags {
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.post-tags a {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 28px;
+    padding: 0 11px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--secondary);
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.post-tags a::before {
+    content: "#";
+    color: var(--accent);
+    margin-inline-end: 2px;
+    opacity: 0.85;
+}
+
+.post-tags a:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+}
+
+/* Terms page (/tags/) */
+.terms-tags a {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.terms-tags a:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+}
+
+.paginav {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.paginav .title {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+}
+
+.paginav a:hover {
+    background: var(--accent-soft);
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    padding: 1.5rem var(--gap);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+.top-link {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    color: var(--secondary);
+}
+
+.top-link:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media screen and (max-width: 720px) {
+    body {
+        font-size: 16px;
+    }
+
+    .craft-hero {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .craft-hero .entry-header h1 {
+        font-size: 26px;
+    }
+
+    .post-title {
+        font-size: 28px;
+    }
+
+    .post-description {
+        font-size: 16px;
+    }
+
+    .post-entry {
+        padding: 1.1rem 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reading-progress-bar,
+    .post-entry {
+        transition: none !important;
+    }
+}

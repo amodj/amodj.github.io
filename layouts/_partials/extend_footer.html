@@ -1,0 +1,36 @@
+{{- if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") }}
+<div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-bar" id="reading-progress-bar"></div>
+</div>
+<script>
+    (function () {
+        // Attach clean language labels to terminal-framed code blocks
+        document.querySelectorAll('.md-content .highlight').forEach(function (block) {
+            var code = block.querySelector('code[data-lang]');
+            if (!code) return;
+            var raw = (code.getAttribute('data-lang') || '').toLowerCase();
+            if (!raw || raw === 'fallback') return;
+            block.setAttribute('data-lang', raw === 'text' ? 'output' : raw);
+        });
+
+        // Reading progress indicator
+        var bar = document.getElementById('reading-progress-bar');
+        if (!bar) return;
+        var ticking = false;
+        function updateProgress() {
+            var doc = document.documentElement;
+            var scrollable = doc.scrollHeight - doc.clientHeight;
+            var pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+            bar.style.width = pct.toFixed(1) + '%';
+            ticking = false;
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateProgress);
+            }
+        }, { passive: true });
+        updateProgress();
+    })();
+</script>
+{{- end }}
